@@ -18,6 +18,36 @@
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
+<div id="parallax" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="cloud" viewBox="0 0 200 90"><circle cx="60" cy="55" r="28"/><circle cx="100" cy="38" r="36"/><circle cx="148" cy="52" r="30"/><rect x="36" y="55" width="140" height="30" rx="15"/></symbol>
+    <symbol id="ship" viewBox="0 0 220 190"><path d="M8 128h204l-26 50H38z"/><rect x="107" y="18" width="6" height="112"/><path d="M104 34Q56 74 104 114zM116 34q48 40 0 80z"/><path d="M113 6h40v24h-40z"/><circle cx="133" cy="18" r="6" fill="#06182b"/></symbol>
+    <symbol id="hat" viewBox="0 0 120 70"><ellipse cx="60" cy="50" rx="58" ry="16"/><path d="M30 50Q30 6 60 6Q90 6 90 50z"/><rect x="31" y="36" width="58" height="10" fill="#e63946"/></symbol>
+    <symbol id="gull" viewBox="0 0 40 16"><path d="M1 12Q10 0 20 10Q30 0 39 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs></svg>
+  <!-- Wallpapers: add your own images to the bg/ folder (see bg/README.txt) -->
+  <div class="layer wall" data-speed=".3"><i style="background-image:url(bg/wall1.jpg)"></i><i style="background-image:url(bg/wall2.jpg)"></i><i style="background-image:url(bg/wall3.jpg)"></i></div>
+  <div class="layer stars" data-speed=".03"><i class="moon"></i></div>
+  <div class="layer clouds" data-speed=".08">
+    <svg class="p" style="top:8vh;left:5vw;width:280px"><use href="#cloud"/></svg>
+    <svg class="p" style="top:40vh;left:60vw;width:360px"><use href="#cloud"/></svg>
+    <svg class="p" style="top:95vh;left:18vw;width:300px"><use href="#cloud"/></svg>
+    <svg class="p" style="top:145vh;left:68vw;width:340px"><use href="#cloud"/></svg>
+    <svg class="p" style="top:195vh;left:8vw;width:300px"><use href="#cloud"/></svg>
+  </div>
+  <!-- Front layer. To add your own picture, drop in: <img class="p" src="your-image.png" style="top:40vh;left:10vw;width:200px" alt=""> -->
+  <div class="layer ships" data-speed=".18">
+    <svg class="p ship" style="top:62vh;left:62vw;width:260px"><use href="#ship"/></svg>
+    <svg class="p ship" style="top:150vh;left:8vw;width:170px"><use href="#ship"/></svg>
+    <svg class="p hat" style="top:30vh;left:78vw;width:84px;transform:rotate(18deg)"><use href="#hat"/></svg>
+    <svg class="p hat" style="top:110vh;left:40vw;width:64px;transform:rotate(-14deg)"><use href="#hat"/></svg>
+    <svg class="p gull" style="top:20vh;left:30vw;width:42px"><use href="#gull"/></svg>
+    <svg class="p gull" style="top:26vh;left:36vw;width:28px"><use href="#gull"/></svg>
+    <svg class="p gull" style="top:120vh;left:55vw;width:38px"><use href="#gull"/></svg>
+  </div>
+  <div class="wave w1"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0z"/></svg></div>
+  <div class="wave w2"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0z"/></svg></div>
+</div>
 <div id="loader" aria-hidden="true">
   <p class="l-kana" lang="ja">出航準備中</p>
   <p class="l-text">SETTING SAIL<span>...</span></p>

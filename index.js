@@ -83,3 +83,14 @@ addEventListener("keydown", e => {
 });
 let taps = 0;
 document.querySelector(".sfx").addEventListener("click", () => { if (++taps === 5) { taps = 0; power(); } });
+
+// Parallax: each background layer scrolls at its own speed (data-speed). Skipped for reduced motion.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const layers = [...document.querySelectorAll(".layer")];
+  let queued = false;
+  const move = () => {
+    layers.forEach(l => l.style.transform = `translate3d(0,${-scrollY * l.dataset.speed}px,0)`);
+    queued = false;
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+}
