@@ -1,126 +1,85 @@
 const projects = [
-    {
-        title: "School Election Voting System",
-        desc: "A web-based platform for managing school elections, allowing students to vote securely and administrators to manage candidates and results.",
-        images: ["vote2.JPG", "vote3.JPG", "vote4.JPG"],
-        tech: "PHP, MySQL, Bootstrap, AJAX, jQuery",
-        github: "https://github.com/marvinboloabio/school-voting-system.git",
-        mainImg: "vote1.JPG"
-    },
-    {
-        title: "Grocery Store POS System",
-        desc: "A web-based platform for managing a grocery store’s point-of-sale operations, including product sales, inventory tracking, and transaction records.",
-        images: ["pos2.JPG", "pos3.JPG", "pos4.JPG"],
-        tech: "PHP, MySQL, Bootstrap, AJAX, jQuery",
-        github: "https://github.com/marvinboloabio/sari-sari.git",
-        mainImg: "pos1.JPG"
-    },
-    {
-        title: "Congressional Draft System",
-        desc: "Web platform for managing legislative drafts, tracking submissions, and generating reports for congressional workflow.",
-        images: ["cong1.JPG", "cong2.JPG", "cong3.JPG"],
-        tech: "PHP, MySQL, Bootstrap, AJAX, jQuery",
-        github: "https://github.com/marvinboloabio/Congressional-Draft.git",
-        mainImg: "cong1.JPG"
-    },
-    {
-        title: "Inventory Management System with POS",
-        desc: "Inventory tracking and POS interface.",
-        images: ["inv1.JPG", "inv2.JPG", "inv3.JPG"],
-        tech: "PHP, MySQL, Bootstrap, JavaScript, Jquery, Ajax, Json",
-        github: "https://github.com/marvinboloabio/inventory-system.git",
-        mainImg: "inv1.JPG"
-    },
-    {
-        title: "Clinic Management System",
-        desc: "Patient and appointment management platform for clinics.",
-        images: ["clinic1.JPG", "clinic2.JPG", "clinic3.JPG"],
-        tech: "PHP, MySQL, AJAX, Bootstrap",
-        github: "https://github.com/marvinboloabio/Clinic_System.git",
-        mainImg: "clinic1.JPG"
-    },
-    {
-        title: "MMC Engineering Company Website",
-        desc: "Corporate website for MMC Engineering. Features project showcases, services overview, team management, and contact page with Google Maps integration.",
-        images: ["eng2.JPG", "eng3.JPG", "eng4.JPG"],
-        tech: "HTML, CSS, Bootstrap, PHP, JavaScript",
-        github: "https://github.com/marvinboloabio/Engineer_Website.git",
-        mainImg: "eng1.JPG"
-    },
-    {
-        title: "ISP Billing Management System",
-        desc: "Billing platform for ISPs. Features customer account management, invoice generation, secure payment tracking, and reporting tools.",
-        images: ["isp2.JPG", "isp3.JPG", "isp4.JPG"],
-        tech: "PHP, MySQL, AJAX, Bootstrap, Jquery",
-        github: "https://github.com/marvinboloabio/ISP-BILLING-SYSTEM.git",
-        mainImg: "isp1.jpg"
-    },
-    {
-        title: "Church Event Online Booking System",
-        desc: "Web app for booking and managing church events with authentication, scheduling, email confirmation, and admin panel.",
-        images: ["lourdes1.JPG", "lourdes2.JPG", "lourdes3.JPG"],
-        tech: "PHP, MySQL, Bootstrap, JavaScript, Jquery, Ajax, Json",
-        github: "https://github.com/marvinboloabio/Our-Lady-Lourdes-Church-Event-Booking-Management-System.git",
-        mainImg: "lourdes1.JPG"
-    },
-    {
-        title: "Personal Portfolio Website",
-        desc: "Professional portfolio website showcasing projects and skills.",
-        images: ["port1.JPG", "port2.JPG", "port3.JPG"],
-        tech: "HTML, CSS, JavaScript, Bootstrap",
-        github: "https://marvinboloabio.github.io/Virtual-Assistant-Portfolio/",
-        mainImg: "port1.JPG"
-    }
+  { title: "School Election Voting System", arc: "Election Island", desc: "Secure student voting with candidate and results management for administrators.", tech: ["PHP", "MySQL", "Bootstrap", "AJAX", "jQuery"], link: "https://github.com/marvinboloabio/school-voting-system.git", main: "vote1.JPG", images: ["vote2.JPG", "vote3.JPG", "vote4.JPG"] },
+  { title: "Grocery Store POS System", arc: "Grocery Island", desc: "Point-of-sale for a grocery store: product sales, inventory tracking and transaction records.", tech: ["PHP", "MySQL", "Bootstrap", "AJAX", "jQuery"], link: "https://github.com/marvinboloabio/sari-sari.git", main: "pos1.JPG", images: ["pos2.JPG", "pos3.JPG", "pos4.JPG"] },
+  { title: "Congressional Draft System", arc: "Legislature Island", desc: "Manages legislative drafts, tracks submissions and generates reports for congressional workflow.", tech: ["PHP", "MySQL", "Bootstrap", "AJAX", "jQuery"], link: "https://github.com/marvinboloabio/Congressional-Draft.git", main: "cong1.JPG", images: ["cong2.JPG", "cong3.JPG"] },
+  { title: "Inventory Management System with POS", arc: "Stockroom Island", desc: "Real-time stock tracking, sales processing and reporting dashboards.", tech: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "JSON"], link: "https://github.com/marvinboloabio/inventory-system.git", main: "inv1.JPG", images: ["inv2.JPG", "inv3.JPG"] },
+  { title: "Clinic Management System", arc: "Clinic Island", desc: "Patient records and appointment management for clinics.", tech: ["PHP", "MySQL", "AJAX", "Bootstrap"], link: "https://github.com/marvinboloabio/Clinic_System.git", main: "clinic1.JPG", images: ["clinic2.JPG", "clinic3.JPG"] },
+  { title: "MMC Engineering Company Website", arc: "Company Site Island", desc: "Corporate site with project showcase, services, team management and a contact page with Google Maps.", tech: ["HTML", "CSS", "Bootstrap", "PHP", "JavaScript"], link: "https://github.com/marvinboloabio/Engineer_Website.git", main: "eng1.JPG", images: ["eng2.JPG", "eng3.JPG", "eng4.JPG"] },
+  { title: "ISP Billing Management System", arc: "Billing Island", desc: "Customer accounts, invoice generation, payment tracking and reporting for internet providers.", tech: ["PHP", "MySQL", "AJAX", "Bootstrap", "jQuery"], link: "https://github.com/marvinboloabio/ISP-BILLING-SYSTEM.git", main: "isp1.jpg", images: ["isp2.JPG", "isp3.JPG", "isp4.JPG"] },
+  { title: "Church Event Online Booking System", arc: "Booking Island", desc: "Online reservations with live availability, email confirmation and an admin panel. Cut manual workload by 80%.", tech: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "JSON"], link: "https://github.com/marvinboloabio/Our-Lady-Lourdes-Church-Event-Booking-Management-System.git", main: "lourdes1.JPG", images: ["lourdes2.JPG", "lourdes3.JPG"] },
+  { title: "Personal Portfolio Website", arc: "Origin Island", desc: "The first version of this portfolio, built with HTML, CSS, JavaScript and Bootstrap.", tech: ["HTML", "CSS", "JavaScript", "Bootstrap"], link: "https://marvinboloabio.github.io/Virtual-Assistant-Portfolio/", main: "port1.JPG", images: ["port2.JPG", "port3.JPG"] }
 ];
 
-const container = document.getElementById("portfolioContainer");
-
-projects.forEach(project => {
-    container.innerHTML += `
-    <div class="card project-card" style="width:300px; padding:15px;"
-         data-title="${project.title}" data-desc="${project.desc}" data-images="${project.images.join(',')}">
-      <img src="${project.mainImg}" alt="${project.title} Screenshot">
-      <h3>${project.title}</h3>
-      <p><strong>Tech:</strong> ${project.tech}</p>
-      <div class="portfolio-buttons d-flex justify-content-center gap-4 mt-2">
-        <button class="btn btn-outline-light btn-sm previewBtn">
-          <i class="fas fa-eye"></i> Preview
-        </button>
-        <a href="${project.github}" target="_blank" class="btn btn-light btn-sm">
-          <i class="fas fa-external-link-alt"></i> Visit Github
-        </a>
+const grid = document.getElementById("portfolioContainer");
+grid.innerHTML = projects.map((p, i) => `
+  <article class="card">
+    <div class="shot"><img src="${p.main}" alt="${p.title} screenshot" loading="lazy"></div>
+    <div class="body">
+      <p class="arc">${p.arc}</p>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="chips">${p.tech.map(t => `<span>${t}</span>`).join("")}</div>
+      <div class="row">
+        <button class="btn" data-i="${i}">Preview</button>
+        <a class="btn" href="${p.link}" target="_blank" rel="noopener">${p.link.includes("github.io") ? "Live site" : "Source code"}</a>
       </div>
     </div>
-  `;
+  </article>`).join("");
+
+const dlg = document.getElementById("viewer"), vImg = document.getElementById("vImg");
+let shots = [], idx = 0, title = "";
+const show = () => {
+  vImg.src = shots[idx];
+  vImg.alt = `${title} screenshot ${idx + 1}`;
+  document.getElementById("vCount").textContent = `${idx + 1} of ${shots.length}`;
+};
+grid.addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]");
+  if (!b) return;
+  const p = projects[b.dataset.i];
+  shots = [p.main, ...p.images]; idx = 0; title = p.title;
+  document.getElementById("vTitle").textContent = p.title;
+  document.getElementById("vDesc").textContent = p.desc;
+  show(); dlg.showModal();
+});
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest(".v-close")) return dlg.close();
+  const n = e.target.closest(".v-nav");
+  if (n) { idx = (idx + +n.dataset.dir + shots.length) % shots.length; show(); }
+});
+dlg.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    idx = (idx + (e.key === "ArrowRight" ? 1 : -1) + shots.length) % shots.length; show();
+  }
 });
 
-$(".previewBtn").click(function () {
-
-    let card = $(this).closest(".project-card");
-
-    let title = card.data("title");
-    let desc = card.data("desc");
-    let images = card.data("images").split(",");
-
-    $("#modalTitle").text(title);
-    $("#modalDesc").text(desc);
-
-    let carouselHTML = "";
-
-    images.forEach((img, i) => {
-        carouselHTML += `
-            <div class="carousel-item ${i == 0 ? "active" : ""}">
-                <img src="${img}" class="d-block w-100">
-            </div>
-        `;
-    });
-
-    $("#carouselInner").html(carouselHTML);
-
-    $("#projectModal").modal("show");
+// Contact form: opens the visitor's email app, no backend needed on GitHub Pages.
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = `${f.get("message")}\n\nFrom: ${f.get("name")} (${f.get("email")})`;
+  location.href = `mailto:marvinboloabio1@gmail.com?subject=${encodeURIComponent("Portfolio inquiry from " + f.get("name"))}&body=${encodeURIComponent(body)}`;
 });
 
-window.addEventListener("scroll", function () {
-    document.querySelector(".navbar")
-        .classList.toggle("scrolled", window.scrollY > 50);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+try { sessionStorage.setItem("seen", "1"); } catch (e) {}
+
+// Easter egg: Konami code (or tap the ドン! sticker 5 times on mobile) toggles Gear 5 mode.
+const toast = document.getElementById("toast");
+const power = () => {
+  const on = document.body.classList.toggle("super");
+  toast.textContent = on ? "Gear 5 unlocked! Maximum freedom, zero bugs." : "Back to normal form. Still pretty strong.";
+  toast.classList.add("on");
+  clearTimeout(power.t);
+  power.t = setTimeout(() => toast.classList.remove("on"), 3500);
+};
+const code = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+let pos = 0;
+addEventListener("keydown", e => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  pos = k === code[pos] ? pos + 1 : (k === code[0] ? 1 : 0);
+  if (pos === code.length) { pos = 0; power(); }
 });
+let taps = 0;
+document.querySelector(".sfx").addEventListener("click", () => { if (++taps === 5) { taps = 0; power(); } });

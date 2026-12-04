@@ -1,208 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Freelancing Portfolio showcasing web design, development, and SEO services.">
-    <meta name="keywords" content="freelancer, portfolio, web design, development, SEO">
-    <meta name="author" content="Marvin H. Boloabio">
-    <title>Marvin H. Boloabio - Freelance Portfolio</title>
-
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="preload"
-        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap"
-        as="style">
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="index.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvin Boloabio | Full-Stack PHP Developer</title>
+<meta name="description" content="Marvin Boloabio builds PHP and MySQL systems: clinic, billing, POS, inventory and booking platforms. Based in South Cotabato, Philippines.">
+<meta name="author" content="Marvin H. Boloabio">
+<meta property="og:title" content="Marvin Boloabio | Full-Stack PHP Developer">
+<meta property="og:description" content="Real workflows turned into web systems people actually use.">
+<meta property="og:image" content="1.jpg">
+<meta name="theme-color" content="#06182b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2306182b'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23e63946' font-family='sans-serif' font-weight='bold'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rye&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem("seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
+<link rel="stylesheet" href="index.css">
 </head>
-
 <body>
-    <!-- Navbar -->
-    <header>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand text-purple font-weight-bold" href="#">Marvin H. Boloabio</a>
+<div id="loader" aria-hidden="true">
+  <p class="l-kana" lang="ja">出航準備中</p>
+  <p class="l-text">SETTING SAIL<span>...</span></p>
+  <div class="l-bar"><i></i></div>
+</div>
+<div id="toast" role="status"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top">Marvin Boloabio</a>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#story">Experience</a>
+    <a href="#works">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-sun" href="Marvin_Boloabio_Resume.pdf" download>Download CV</a>
+</header>
 
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto align-items-lg-center">
-                <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
-                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                <li class="nav-item">
-                    <a class="nav-link btn btn-purple text-dark px-3 ml-lg-3" href="Marvin_Boloabio_Resume.pdf" download>
-                        Download CV
-                    </a>
-                </li>
-            </ul>
-        </div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kana" lang="ja">マービン・ボロアビオ</p>
+    <h1>Marvin Boloabio</h1>
+    <p class="lead">I turn real workflows into web systems that people actually use: clinics, billing, point of sale, inventory and bookings.</p>
+    <div class="actions">
+      <a class="btn btn-pink" href="#works">See my projects</a>
+      <a class="btn btn-ghost" href="#contact">Start a project</a>
     </div>
-</nav>
-    </header>
+  </div>
+  <figure class="poster hero-panel">
+    <p class="w-title">WANTED</p>
+    <img src="1.jpg" alt="Portrait of Marvin Boloabio seated on a bamboo bench" width="960" height="946">
+    <figcaption><span class="w-hire">FOR HIRE</span><span class="w-name">MARVIN BOLOABIO</span><span class="w-bounty"><b>฿</b> 1,000,000,000-</span><span class="w-sub">for building systems that work</span></figcaption>
+    <span class="sfx" lang="ja" aria-hidden="true">ドン!</span>
+  </figure>
+</section>
 
-    <section class="hero">
-        <div class="about-image">
-            <img src="1.jpg" alt="Marvin Boloabio">
-        </div>
-
-        <div class="hero-text">
-            <h1>Marvin H. Boloabio</h1>
-            <p class="hero-role">
-                Full-Stack PHP Developer | System Builder | UI Engineer
-            </p>
-
-            <p class="hero-desc">
-                I build secure, scalable, and modern web systems — from admin panels and dashboards
-                to full database-driven platforms. Skilled in PHP, MySQL, AJAX, Bootstrap, and JavaScript,
-                I specialize in transforming real-world processes into efficient digital systems.
-            </p>
-
-            <a href="#contact" class="cta-button">Let’s Build a System</a>
-        </div>
-
-        <div class="hero-highlights">
-
-            <div class="highlight">
-                <i class="fas fa-database"></i>
-                <p>Database Systems</p>
-            </div>
-
-            <div class="highlight">
-                <i class="fas fa-server"></i>
-                <p>Backend Development</p>
-            </div>
-
-            <div class="highlight">
-                <i class="fas fa-layer-group"></i>
-                <p>Admin Panels & Dashboards</p>
-            </div>
-
-            <div class="highlight">
-                <i class="fas fa-bolt"></i>
-                <p>AJAX Dynamic Interfaces</p>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="services" class="section">
-        <h2>What I Build</h2>
-
-        <div class="services d-flex flex-wrap justify-content-center" style="gap:1.5rem;">
-
-            <div class="card p-3" style="width:300px; padding:15px;">
-                <i class="fas fa-layer-group fa-2x"></i>
-                <h3>Business Systems</h3>
-                <p>Custom web systems like inventory, clinic, management, and admin platforms tailored to business
-                    workflows.</p>
-            </div>
-
-            <div class="card p-3" style="width:300px; padding:15px;">
-                <i class="fas fa-server fa-2x"></i>
-                <h3>Backend Development</h3>
-                <p>Secure PHP + MySQL backend logic with authentication, validation, CRUD operations, and database
-                    optimization.</p>
-            </div>
-
-            <div class="card p-3" style="width:300px; padding:15px;">
-                <i class="fas fa-desktop fa-2x"></i>
-                <h3>Modern UI Interfaces</h3>
-                <p>Clean, responsive interfaces using Bootstrap, JavaScript, AJAX, and modern layout principles.</p>
-            </div>
-
-            <div class="card p-3" style="width:300px; padding:15px;">
-                <i class="fas fa-tools fa-2x"></i>
-                <h3>System Optimization</h3>
-                <p>Troubleshooting, debugging, performance improvements, and system enhancement for existing projects.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Portfolio -->
-    <section id="portfolio" class="section">
-        <h2>Portfolio</h2>
-        <div id="portfolioContainer" class="portfolio d-flex flex-wrap justify-content-center" style="gap: 1.5rem;">
-        </div>
-
-
-    </section>
-
-    <!-- Modal -->
-
-    <div class="modal fade" id="projectModal">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content bg-dark text-light">
-
-                <div class="modal-header">
-                    <h5 id="modalTitle"></h5>
-                    <button class="close text-light" data-dismiss="modal">&times;</button>
-                </div>
-
-                <div class="modal-body">
-
-                    <p id="modalDesc"></p>
-
-                    <div id="modalCarousel" class="carousel slide" data-ride="carousel">
-                        <div class="carousel-inner" id="carouselInner"></div>
-
-                        <a class="carousel-control-prev" href="#modalCarousel" data-slide="prev">
-                            <span class="carousel-control-prev-icon"></span>
-                        </a>
-
-                        <a class="carousel-control-next" href="#modalCarousel" data-slide="next">
-                            <span class="carousel-control-next-icon"></span>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-        </div>
+<section class="section" id="about">
+  <h2>About me <span lang="ja">船長のプロフィール</span></h2>
+  <div class="about">
+    <p>I'm an IT support specialist, QA tester and web developer from Banga, South Cotabato. I fix tech problems, make sure software runs properly, and build web experiences that are easy to use. Most of my projects start with a paper process or a spreadsheet and end as a PHP and MySQL system the whole team uses.</p>
+    <div class="sheet panel">
+      <dl>
+        <dt>Crew role</dt><dd>Full-stack PHP developer</dd>
+        <dt>Base</dt><dd>Banga, South Cotabato</dd>
+        <dt>Main skills</dt>
+        <dd class="chips"><span>PHP</span><span>MySQL</span><span>AJAX</span><span>JavaScript</span><span>Bootstrap</span><span>jQuery</span></dd>
+        <dt>Support skills</dt>
+        <dd class="chips"><span>QA testing</span><span>SRS documentation</span><span>Figma</span><span>Networking</span><span>System admin</span><span>Hardware and software troubleshooting</span></dd>
+        <dt>Languages</dt><dd>Tagalog and English, full professional proficiency</dd>
+      </dl>
     </div>
+  </div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section" style="background: #1a1a1a; padding: 4rem 1rem;">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <p style="text-align: center; color: #ccc; margin-bottom: 2rem;">
-                Have a project or idea? I’d love to hear from you. Send me a message and I’ll get back to you shortly.
-            </p>
-            <form class="contact-form mx-auto" action="#" method="post"
-                style="max-width: 600px; display: flex; flex-direction: column; gap: 1rem;">
-                <input type="text" name="name" placeholder="Your Name" required
-                    style="padding: 0.75rem 1rem; border-radius: 5px; border: 1px solid #444; background: #2a2a2a; color: #e0e0e0;">
-                <input type="email" name="email" placeholder="Your Email" required
-                    style="padding: 0.75rem 1rem; border-radius: 5px; border: 1px solid #444; background: #2a2a2a; color: #e0e0e0;">
-                <textarea name="message" rows="5" placeholder="Your Message" required
-                    style="padding: 0.75rem 1rem; border-radius: 5px; border: 1px solid #444; background: #2a2a2a; color: #e0e0e0;"></textarea>
-                <input type="submit" value="Send Message"
-                    style="padding: 0.75rem; border-radius: 5px; border: none; background: #bb86fc; color: #121212; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.2s;">
-            </form>
-        </div>
-    </section>
+<section class="section" id="story">
+  <h2>Experience <span lang="ja">航海日誌</span></h2>
+  <ol class="timeline">
+    <li><time>Nov 2022 to Mar 2024</time><h3>QA Tester / Technical Support, Eulap Software Solutions</h3>
+      <p>Tested two large-scale software projects, wrote SRS documentation, and ran SQL checks through the Linux terminal and MySQL Workbench. Built project front-ends with Figma, HTML, CSS, JavaScript and Bootstrap 4. Promoted to Level 1 Technical Support.</p></li>
+    <li><time>Jan to Jun 2025</time><h3>Account Management Staff / Branch IT, Avon Cosmetics Marbel Branch</h3>
+      <p>Managed client accounts in the company system and handled branch IT, while building my own PHP systems on the side.</p></li>
+    <li><time>Jul 2025 to Jan 2026</time><h3>RM Encoder, ADM (Archer Daniels Midland)</h3>
+      <p>Encoded feed raw materials in Microsoft 365 Dynamics and managed receipts and reports.</p></li>
+  </ol>
+</section>
 
-    <!-- Footer -->
-    <footer style="background: #1f1f1f; color: #ccc; padding: 2rem; text-align: center;">
-        <p>&copy; 2024 Marvin H. Boloabio. All Rights Reserved.</p>
-    </footer>
+<section class="section" id="works">
+  <h2>Islands I've landed on <span lang="ja">上陸した島々</span></h2>
+  <p class="muted sub">Every system I build is a new island on the Grand Line.</p>
+  <div class="grid" id="portfolioContainer"></div>
+</section>
 
-    <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
+<section class="section contact" id="contact">
+  <h2>Want me on your crew? <span lang="ja">仲間になろう</span></h2>
+  <p class="muted">Tell me what you need built. I'll reply by email, no treasure map required.</p>
+  <form id="contactForm" class="panel">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Your email<input type="email" name="email" autocomplete="email" required></label>
+    <label>What do you need built?<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn-pink" type="submit">Send message</button>
+  </form>
+</section>
+</main>
 
+<footer>&copy; <span id="year"></span> Marvin H. Boloabio. <a href="https://github.com/marvinboloabio">GitHub</a></footer>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="v-head"><h3 id="vTitle"></h3><button class="v-close" aria-label="Close preview">&times;</button></div>
+  <p id="vDesc" class="muted"></p>
+  <div class="v-stage">
+    <button class="v-nav" data-dir="-1" aria-label="Previous screenshot">&#8249;</button>
+    <img id="vImg" alt="">
+    <button class="v-nav" data-dir="1" aria-label="Next screenshot">&#8250;</button>
+  </div>
+  <p id="vCount" class="muted" aria-live="polite"></p>
+</dialog>
 <script src="index.js"></script>
-
+</body>
 </html>
