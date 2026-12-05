@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marvin Boloabio | Full-Stack PHP Developer</title>
-<meta name="description" content="Marvin Boloabio builds PHP and MySQL systems: clinic, billing, POS, inventory and booking platforms. Based in South Cotabato, Philippines.">
+<meta name="description" content="Marvin Boloabio builds PHP and MySQL systems: clinic, hospital billing, POS, inventory and booking platforms. Based in South Cotabato, Philippines.">
 <meta name="author" content="Marvin H. Boloabio">
 <meta property="og:title" content="Marvin Boloabio | Full-Stack PHP Developer">
 <meta property="og:description" content="Real workflows turned into web systems people actually use.">
@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rye&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{if(sessionStorage.getItem("seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
+<link rel="preload" as="image" href="bg/wall1.jpg">
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -53,6 +54,7 @@
   <p class="l-text">SETTING SAIL<span>...</span></p>
   <div class="l-bar"><i></i></div>
 </div>
+<button id="toTop" aria-label="Back to top">&#8593;</button>
 <div id="toast" role="status"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
@@ -85,6 +87,13 @@
   </figure>
 </section>
 
+<section class="stats" aria-label="At a glance">
+  <div class="stat"><b id="statYears">4+</b><span>years in IT</span></div>
+  <div class="stat"><b id="statSystems">10</b><span>systems built</span></div>
+  <div class="stat"><b id="statHealth">3</b><span>healthcare systems</span></div>
+  <div class="stat"><b>2</b><span>languages, fully professional</span></div>
+</section>
+
 <section class="section" id="about">
   <h2>About me <span lang="ja">船長のプロフィール</span></h2>
   <div class="about">
@@ -106,6 +115,16 @@
 <section class="section" id="story">
   <h2>Experience <span lang="ja">航海日誌</span></h2>
   <ol class="timeline">
+    <li><time>Feb 2026 to present</time><h3>MIS Staff / IT Technician, Landero Clinic and Hospital</h3>
+      <p>In charge of the hospital's computers, network and in-house systems.</p>
+      <ul>
+        <li>Troubleshoot, configure, maintain and repair the hospital's computers and devices, including printers, access points and routers, and resolve network and internet issues.</li>
+        <li>Upgrade computers for faster performance: adding RAM, replacing HDDs with SSDs and cleaning the hardware. Migrated older machines from Windows 7 to Windows 10 or 11, depending on compatibility.</li>
+        <li>Restored the hospital's eClaims server by adding a new SSD, reinstalling Windows 11 after storage and OS corruption problems, and reinstalling the required applications.</li>
+        <li>Manage the hospital's core HIMS and assist users with their transaction issues.</li>
+        <li>Built, deployed and maintain ESOA, the in-house hospital billing subsystem (PHP, AJAX, JSON, jQuery and JavaScript on a LAMP stack), and partially deployed an OPD Kiosk System.</li>
+        <li>In the pipeline: a payroll system integrated with biometrics, an IT asset management system and an in-house ticketing system.</li>
+      </ul></li>
     <li><time>Nov 2022 to Mar 2024</time><h3>QA Tester / Technical Support, Eulap Software Solutions</h3>
       <p>Tested two large-scale software projects, wrote SRS documentation, and ran SQL checks through the Linux terminal and MySQL Workbench. Built project front-ends with Figma, HTML, CSS, JavaScript and Bootstrap 4. Promoted to Level 1 Technical Support.</p></li>
     <li><time>Jan to Jun 2025</time><h3>Account Management Staff / Branch IT, Avon Cosmetics Marbel Branch</h3>
@@ -118,7 +137,18 @@
 <section class="section" id="works">
   <h2>Islands I've landed on <span lang="ja">上陸した島々</span></h2>
   <p class="muted sub">Every system I build is a new island on the Grand Line.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
   <div class="grid" id="portfolioContainer"></div>
+</section>
+
+<section class="section" id="pipeline">
+  <h2>Next on the map <span lang="ja">次の目的地</span></h2>
+  <p class="muted sub">Systems I'm currently working on at Landero Clinic and Hospital.</p>
+  <div class="pipes">
+    <article class="pipe"><h3>Payroll System</h3><p>Payroll connected to the hospital's biometrics, so attendance feeds straight into pay.</p><span class="badge">In the works</span></article>
+    <article class="pipe"><h3>IT Asset Management</h3><p>One place to track the hospital's computers, printers and network devices, and their repair history.</p><span class="badge">In the works</span></article>
+    <article class="pipe"><h3>In-house Ticketing</h3><p>A help desk for staff to report IT problems and follow their requests until they are solved.</p><span class="badge">In the works</span></article>
+  </div>
 </section>
 
 <section class="section contact" id="contact">
