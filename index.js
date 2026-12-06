@@ -1,6 +1,11 @@
 const projects = [
   { title: "ESOA: Hospital Billing System", cat: "Healthcare", arc: "Landero Island", status: "In use at Landero", desc: "In-house electronic statement of account system for Landero Clinic and Hospital: alternative ER billing, cashiering, SOA reports, PhilHealth case rates (ICD and RVS) and a live dashboard. Built, deployed and maintained by me.", tech: ["PHP", "MySQL", "AJAX", "jQuery", "JavaScript", "JSON"], link: "", main: "esoa1.jpg", images: ["esoa2.jpg", "esoa3.jpg", "esoa4.jpg"] },
   { title: "OPD Health Check-Up Kiosk", cat: "Healthcare", arc: "Kiosk Island", status: "Partially deployed", desc: "Bilingual (English and Filipino) self-registration kiosk for the outpatient department. Patients register themselves and get a queue number, a live queue board shows who is next, and staff manage queues, reports and backups from a role-based dashboard. Runs fully offline on the clinic's local network.", tech: ["Self-registration", "Queue board", "Staff dashboard", "Offline-ready", "Backups"], link: "", main: "opd1.jpg", images: ["opd2.jpg", "opd3.jpg", "opd4.jpg"] },
+  { title: "Warehouse Monitoring System", cat: "Business", arc: "Warehouse Island", desc: "Web system for monitoring warehouse stock: item records, deliveries, withdrawals and trucking services, with a dashboard of monthly deliveries and withdrawals, running stock balances, and Excel, PDF and CSV exports.", tech: ["Dashboard & charts", "Deliveries", "Withdrawals", "Stock reports", "Excel / PDF / CSV"], link: "https://github.com/marvinboloabio/Warehouse-Monitoring", main: "wm1.jpg", images: ["wm2.jpg", "wm3.jpg", "wm4.jpg"] },
+  { title: "School Website", cat: "Websites", arc: "Academy Island", desc: "Responsive static website for a school, with a hero section, career path highlights, an about section with photo gallery, an opening schedule with contact details, and a newsletter sign-up.", tech: ["HTML", "CSS", "JavaScript", "Static site", "Responsive design"], link: "https://github.com/marvinboloabio/School-Static", main: "school1.jpg", images: ["school2.jpg", "school3.jpg", "school4.jpg"] },
+  { title: "Payroll System with Biometrics", cat: "Healthcare", arc: "Payroll Island", status: "Pending", desc: "Payroll system for Landero Clinic and Hospital that pulls attendance straight from the biometric device: employee records, daily attendance and raw punches, then payroll periods with overtime, night differential, holiday pay, SSS, PhilHealth, Pag-IBIG and tax, and printable payslips.", tech: ["PHP", "Biometrics", "Attendance", "Payroll periods", "Payslips"], link: "", main: "pay1.jpg", images: ["pay2.jpg", "pay3.jpg", "pay4.jpg", "pay5.jpg"] },
+  { title: "Disease Surveillance System", cat: "Healthcare", arc: "Surveillance Island", status: "Pending", desc: "Disease surveillance system for Landero Clinic and Hospital: dengue and SARI linelists with case entry forms, a lab logbook, referrals, CSV import and export, and a weekly notifiable disease report (WNDR) that pulls live case counts and exports to Excel.", tech: ["Case linelists", "Referrals", "WNDR report", "CSV import / export", "User roles"], link: "", main: "ds1.jpg", images: ["ds2.jpg", "ds3.jpg", "ds4.jpg", "ds5.jpg"] },
+  { title: "AI Vulnerability Scanner", cat: "Security", arc: "Fortress Island", status: "Pending", desc: "Web vulnerability scanner that runs SQL injection, XSS, directory and Python-based scans against a target URL, shows live progress, keeps a scan history with findings, and charts a report summary by severity. Tested on practice labs such as DVWA and WebGoat.", tech: ["Python", "SQL injection scan", "XSS scan", "Directory scan", "Reports"], link: "", main: "vs1.jpg", images: ["vs2.jpg", "vs3.jpg"] },
   { title: "School Election Voting System", cat: "Civic & School", arc: "Election Island", desc: "Secure student voting with candidate and results management for administrators.", tech: ["PHP", "MySQL", "Bootstrap", "AJAX", "jQuery"], link: "https://github.com/marvinboloabio/school-voting-system.git", main: "vote1.JPG", images: ["vote2.JPG", "vote3.JPG", "vote4.JPG"] },
   { title: "Grocery Store POS System", cat: "Business", arc: "Grocery Island", desc: "Point-of-sale for a grocery store: product sales, inventory tracking and transaction records.", tech: ["PHP", "MySQL", "Bootstrap", "AJAX", "jQuery"], link: "https://github.com/marvinboloabio/sari-sari.git", main: "pos1.JPG", images: ["pos2.JPG", "pos3.JPG", "pos4.JPG"] },
   { title: "Congressional Draft System", cat: "Civic & School", arc: "Legislature Island", desc: "Manages legislative drafts, tracks submissions and generates reports for congressional workflow.", tech: ["PHP", "MySQL", "Bootstrap", "AJAX", "jQuery"], link: "https://github.com/marvinboloabio/Congressional-Draft.git", main: "cong1.JPG", images: ["cong2.JPG", "cong3.JPG"] },
@@ -135,3 +140,96 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   };
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
 }
+
+// Wallpapers: slides crossfade as you scroll through the page, top to bottom.
+// Put your pictures in bg/ named wall1.jpg, wall2.jpg, wall3.jpg ... up to wall12.jpg.
+// They are used in number order and missing files are skipped.
+(() => {
+  const box = document.getElementById("wallpaper");
+  const slides = [];
+  let cur = -1;
+  function show() {
+    if (!slides.length) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const i = Math.min(slides.length - 1, Math.floor(Math.min(1, scrollY / max) * slides.length));
+    if (i === cur) return;
+    cur = i; slides.forEach((s, n) => s.classList.toggle("on", n === i));
+  }
+  const srcs = Array.from({ length: 12 }, (_, n) => `bg/wall${n + 1}.jpg`);
+  Promise.all(srcs.map(src => new Promise(res => {
+    const im = new Image(); im.onload = () => res(src); im.onerror = () => res(null); im.src = src;
+  }))).then(found => {
+    found.filter(Boolean).forEach(src => {
+      const d = document.createElement("div");
+      d.className = "slide"; d.style.backgroundImage = `url(${src})`;
+      box.appendChild(d); slides.push(d);
+    });
+    cur = -1; show();
+  });
+  addEventListener("scroll", show, { passive: true });
+  addEventListener("resize", show);
+})();
+
+// Grand Line voyage bar: the ship sails from the first page to Laugh Tale as you scroll
+(() => {
+  const boat = document.querySelector("#voyage .boat");
+  const bar = document.querySelector("#voyage .fill");
+  const upd = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const p = Math.min(1, scrollY / max);
+    boat.style.left = `calc(${p * 100}% - ${p * 34}px)`;
+    bar.style.width = `${p * 100}%`;
+  };
+  addEventListener("scroll", upd, { passive: true });
+  addEventListener("resize", upd);
+  upd();
+})();
+
+// Bounty-style count-up for the stats strip
+(() => {
+  const els = [...document.querySelectorAll(".stat b")];
+  const targets = els.map(e => ({ e, text: e.textContent, n: parseInt(e.textContent, 10), plus: e.textContent.includes("+") }));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const strip = document.querySelector(".stats");
+  const io2 = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return; io2.disconnect();
+    const t0 = performance.now();
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 3);
+      targets.forEach(x => { x.e.textContent = Math.round(x.n * ease) + (x.plus ? "+" : ""); });
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: .5 });
+  io2.observe(strip);
+})();
+
+// Lost Zoro: a small round picture wanders around the screen and gets the directions wrong.
+// It only shows up if memes/zoro-lost.jpg exists. Click him to be sent to the wrong section.
+(() => {
+  const box = document.getElementById("lost"); if (!box) return;
+  const img = box.querySelector("img"), say = document.getElementById("lostSay");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lines = ["Which way is Contact...?", "I swear Projects was here a minute ago.", "The Experience section is that way. Probably.", "I'm not lost. The page moved.", "Left. No, the other left."];
+  const wrong = ["#pipeline", "#about", "#story", "#works", "#contact"];
+  let t;
+  const speak = txt => { say.textContent = txt; box.classList.add("say"); clearTimeout(t); t = setTimeout(() => box.classList.remove("say"), 3500); };
+  const wander = () => {
+    const x = 2 + Math.random() * 82, y = 12 + Math.random() * 70;
+    box.style.left = x + "vw"; box.style.top = y + "vh"; box.style.bottom = "auto";
+    box.classList.toggle("right", x > 55);
+  };
+  img.addEventListener("load", () => {
+    box.hidden = false;
+    if (reduce) return;
+    setTimeout(() => { wander(); setInterval(wander, 9000); }, 4000);
+    setInterval(() => speak(lines[Math.floor(Math.random() * lines.length)]), 14000);
+  });
+  img.addEventListener("error", () => box.remove());
+  img.src = img.getAttribute("src");
+  box.addEventListener("click", () => {
+    const target = wrong[Math.floor(Math.random() * wrong.length)];
+    speak("Found it! ...wait, this isn't Contact.");
+    document.querySelector(target)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  });
+})();

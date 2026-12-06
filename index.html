@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
+<div id="wallpaper" aria-hidden="true"></div>
 <div id="parallax" aria-hidden="true">
   <svg width="0" height="0" style="position:absolute"><defs>
     <symbol id="cloud" viewBox="0 0 200 90"><circle cx="60" cy="55" r="28"/><circle cx="100" cy="38" r="36"/><circle cx="148" cy="52" r="30"/><rect x="36" y="55" width="140" height="30" rx="15"/></symbol>
@@ -26,8 +27,6 @@
     <symbol id="hat" viewBox="0 0 120 70"><ellipse cx="60" cy="50" rx="58" ry="16"/><path d="M30 50Q30 6 60 6Q90 6 90 50z"/><rect x="31" y="36" width="58" height="10" fill="#e63946"/></symbol>
     <symbol id="gull" viewBox="0 0 40 16"><path d="M1 12Q10 0 20 10Q30 0 39 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
   </defs></svg>
-  <!-- Wallpapers: add your own images to the bg/ folder (see bg/README.txt) -->
-  <div class="layer wall" data-speed=".3"><i style="background-image:url(bg/wall1.jpg)"></i><i style="background-image:url(bg/wall2.jpg)"></i><i style="background-image:url(bg/wall3.jpg)"></i></div>
   <div class="layer stars" data-speed=".03"><i class="moon"></i></div>
   <div class="layer clouds" data-speed=".08">
     <svg class="p" style="top:8vh;left:5vw;width:280px"><use href="#cloud"/></svg>
@@ -36,24 +35,17 @@
     <svg class="p" style="top:145vh;left:68vw;width:340px"><use href="#cloud"/></svg>
     <svg class="p" style="top:195vh;left:8vw;width:300px"><use href="#cloud"/></svg>
   </div>
-  <!-- Front layer. To add your own picture, drop in: <img class="p" src="your-image.png" style="top:40vh;left:10vw;width:200px" alt=""> -->
-  <div class="layer ships" data-speed=".18">
-    <svg class="p ship" style="top:62vh;left:62vw;width:260px"><use href="#ship"/></svg>
-    <svg class="p ship" style="top:150vh;left:8vw;width:170px"><use href="#ship"/></svg>
-    <svg class="p hat" style="top:30vh;left:78vw;width:84px;transform:rotate(18deg)"><use href="#hat"/></svg>
-    <svg class="p hat" style="top:110vh;left:40vw;width:64px;transform:rotate(-14deg)"><use href="#hat"/></svg>
-    <svg class="p gull" style="top:20vh;left:30vw;width:42px"><use href="#gull"/></svg>
-    <svg class="p gull" style="top:26vh;left:36vw;width:28px"><use href="#gull"/></svg>
-    <svg class="p gull" style="top:120vh;left:55vw;width:38px"><use href="#gull"/></svg>
-  </div>
-  <div class="wave w1"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0z"/></svg></div>
-  <div class="wave w2"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 60T600 60T900 60T1200 60T1500 60T1800 60T2100 60T2400 60V120H0z"/></svg></div>
 </div>
 <div id="loader" aria-hidden="true">
   <p class="l-kana" lang="ja">出航準備中</p>
   <p class="l-text">SETTING SAIL<span>...</span></p>
   <div class="l-bar"><i></i></div>
 </div>
+<div id="voyage" aria-hidden="true"><i class="fill"></i><i class="boat"></i><span>GRAND LINE</span><span class="end">LAUGH TALE</span></div>
+<aside id="lost" hidden aria-live="polite">
+  <img src="memes/zoro-lost.jpg" alt="Zoro, lost again" width="96" height="96">
+  <p id="lostSay">Which way is Contact...?</p>
+</aside>
 <button id="toTop" aria-label="Back to top">&#8593;</button>
 <div id="toast" role="status"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +95,7 @@
         <dt>Crew role</dt><dd>Full-stack PHP developer</dd>
         <dt>Base</dt><dd>Banga, South Cotabato</dd>
         <dt>Main skills</dt>
-        <dd class="chips"><span>PHP</span><span>MySQL</span><span>AJAX</span><span>JavaScript</span><span>Bootstrap</span><span>jQuery</span></dd>
+        <dd class="chips"><span>PHP</span><span>MySQL</span><span>AJAX</span><span>JavaScript</span><span>Bootstrap</span><span>jQuery</span><span>JSON</span><span>Java</span><span>C#</span><span>MSSQL</span><span>SQLite</span></dd>
         <dt>Support skills</dt>
         <dd class="chips"><span>QA testing</span><span>SRS documentation</span><span>Figma</span><span>Networking</span><span>System admin</span><span>Hardware and software troubleshooting</span></dd>
         <dt>Languages</dt><dd>Tagalog and English, full professional proficiency</dd>
@@ -125,12 +117,25 @@
         <li>Built, deployed and maintain ESOA, the in-house hospital billing subsystem (PHP, AJAX, JSON, jQuery and JavaScript on a LAMP stack), and partially deployed an OPD Kiosk System.</li>
         <li>In the pipeline: a payroll system integrated with biometrics, an IT asset management system and an in-house ticketing system.</li>
       </ul></li>
-    <li><time>Nov 2022 to Mar 2024</time><h3>QA Tester / Technical Support, Eulap Software Solutions</h3>
-      <p>Tested two large-scale software projects, wrote SRS documentation, and ran SQL checks through the Linux terminal and MySQL Workbench. Built project front-ends with Figma, HTML, CSS, JavaScript and Bootstrap 4. Promoted to Level 1 Technical Support.</p></li>
-    <li><time>Jan to Jun 2025</time><h3>Account Management Staff / Branch IT, Avon Cosmetics Marbel Branch</h3>
-      <p>Managed client accounts in the company system and handled branch IT, while building my own PHP systems on the side.</p></li>
     <li><time>Jul 2025 to Jan 2026</time><h3>RM Encoder, ADM (Archer Daniels Midland)</h3>
-      <p>Encoded feed raw materials in Microsoft 365 Dynamics and managed receipts and reports.</p></li>
+      <ul>
+        <li>Encoded feed raw materials using the Microsoft 365 Dynamics system.</li>
+        <li>Managed receipts and reports.</li>
+      </ul></li>
+    <li><time>Jan to Jun 2025</time><h3>Account Management Staff / Branch IT, Avon Cosmetics Marbel Branch</h3>
+      <ul>
+        <li>Troubleshot hardware, software and network issues on company computers and devices, ensuring minimal downtime and keeping operations efficient.</li>
+        <li>Managed client accounts using the company's system.</li>
+        <li>Built my own PHP systems on the side.</li>
+      </ul></li>
+    <li><time>Nov 2022 to Mar 2024</time><h3>QA Tester / Technical Support, Eulap Software Solutions</h3>
+      <ul>
+        <li>Performed quality assurance testing on two large-scale software projects, identifying bugs and making sure the systems worked as intended.</li>
+        <li>Prepared Software Requirements Specification (SRS) documentation for assigned projects.</li>
+        <li>Ran QA checks by executing SQL queries through the Linux terminal and MySQL Workbench.</li>
+        <li>Designed and developed project UIs and front-ends using Figma, HTML, CSS, JavaScript and Bootstrap 4.</li>
+        <li>Promoted to Level 1 Technical Support for strong problem-solving performance.</li>
+      </ul></li>
   </ol>
 </section>
 
