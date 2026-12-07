@@ -223,3 +223,31 @@ body{counter-reset:ch}
 #lost.right p{left:auto;right:100px}
 #lost:hover{transform:scale(1.08)}
 @media(max-width:700px){#lost{width:64px}#lost img{width:64px;height:64px}#lost p{left:68px;width:140px}#lost.right p{right:68px}}
+
+/* ---- Bounty poster redesign (paper, big WANTED, DEAD OR ALIVE, name, bounty) ---- */
+.poster{max-width:420px;padding:1.4rem 1.4rem 1.1rem;color:#4a2c12;font-family:'Playfair Display',serif;
+  background:
+    repeating-linear-gradient(90deg,#6b4423 0 10px,transparent 10px 100%) left 0 top 38% / 14px 2px no-repeat,
+    radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.35),transparent 55%),
+    radial-gradient(ellipse at center,#e3c898 35%,#caa66c 100%);
+  box-shadow:inset 0 0 55px rgba(110,70,25,.55),12px 12px 0 var(--pink)}
+.poster::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(#6b4423,#6b4423) 4px 12% / 12px 2px no-repeat,
+    linear-gradient(#6b4423,#6b4423) 4px 52% / 16px 2px no-repeat,
+    linear-gradient(#6b4423,#6b4423) 4px 88% / 10px 2px no-repeat,
+    linear-gradient(#6b4423,#6b4423) right 4px top 22% / 14px 2px no-repeat,
+    linear-gradient(#6b4423,#6b4423) right 4px top 66% / 12px 2px no-repeat}
+.w-title{font:400 clamp(3.2rem,9vw,4.6rem)/1 'Abril Fatface','Playfair Display',serif;letter-spacing:.02em;margin:0 0 .6rem;color:#4a2c12}
+.poster img{border:3px solid #4a2c12;aspect-ratio:1/1;object-fit:cover;object-position:center top;filter:sepia(.3) contrast(1.05)}
+.poster figcaption{display:grid;gap:.2rem;padding-top:.9rem;text-align:center}
+.w-doa{font:800 1.05rem 'Cinzel',serif;letter-spacing:.42em;margin-right:-.42em}
+.w-name{position:relative;font:800 clamp(1.15rem,3.6vw,1.5rem)/1.15 'Playfair Display',serif;letter-spacing:0;padding:0 1.3rem;white-space:nowrap}
+.w-name::before,.w-name::after{content:"";position:absolute;top:50%;width:16px;height:46px;transform:translateY(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 46'%3E%3Cpath d='M12 1C3 4 3 14 8 20c3 4 3 6 0 10-5 6-5 12 4 15' fill='none' stroke='%234a2c12' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.w-name::before{left:0}.w-name::after{right:0;transform:translateY(-50%) scaleX(-1)}
+.w-bounty{font:600 clamp(1.3rem,4.4vw,1.7rem) 'Cinzel',serif;letter-spacing:.16em}
+.w-bounty b{font-weight:800;margin-right:.4rem}
+.w-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.5rem;text-align:left}
+.w-foot small{font:600 .72rem/1.35 var(--body);letter-spacing:.04em;opacity:.85}
+.w-foot strong{font:800 1.6rem/1 'Playfair Display',serif;letter-spacing:.02em}
