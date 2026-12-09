@@ -221,10 +221,10 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const box = document.getElementById("lost"); if (!box) return;
   const img = box.querySelector("img"), say = document.getElementById("lostSay");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lines = ["Psst... click me. I know the secret way.", "Hey! Click me, I found the shortcut to Contact!", "Don't tell the others, but click me for a surprise.", "I'm lost, please click me and I'll lead the way!", "Click me. I swear I know where I'm going this time."];
+  const lines = ["Which way is Contact...?", "I swear Projects was here a minute ago.", "The Experience section is that way. Probably.", "I'm not lost. The page moved.", "Left. No, the other left."];
   const wrong = ["#pipeline", "#about", "#story", "#works", "#contact"];
   let t;
-  const speak = txt => { say.textContent = txt; box.classList.add("say"); clearTimeout(t); t = setTimeout(() => box.classList.remove("say"), 4500); };
+  const speak = txt => { say.textContent = txt; box.classList.add("say"); clearTimeout(t); t = setTimeout(() => box.classList.remove("say"), 3500); };
   const wander = () => {
     const x = 2 + Math.random() * 82, y = 12 + Math.random() * 70;
     box.style.left = x + "vw"; box.style.top = y + "vh"; box.style.bottom = "auto";
@@ -234,24 +234,11 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     box.hidden = false;
     if (reduce) return;
     setTimeout(() => { wander(); setInterval(wander, 9000); }, 4000);
-    setTimeout(() => speak(lines[0]), 1500);
-    setInterval(() => speak(lines[Math.floor(Math.random() * lines.length)]), 6000);
+    setInterval(() => speak(lines[Math.floor(Math.random() * lines.length)]), 14000);
   });
   img.addEventListener("error", () => box.remove());
   img.src = img.getAttribute("src");
-  // Easter egg: ROLL_AT clicks on Zoro and he leads you to a rick roll. Set to 1 to roll everyone on the first click.
-  const ROLL_AT = 1;
-  let clicks = 0;
-  const rollDlg = document.getElementById("roll"), rollFrame = document.getElementById("rollFrame");
-  rollDlg.addEventListener("close", () => { rollFrame.src = "about:blank"; });
-  rollDlg.addEventListener("click", e => { if (e.target === rollDlg || e.target.closest(".v-close")) rollDlg.close(); });
   box.addEventListener("click", () => {
-    if (++clicks >= ROLL_AT) {
-      clicks = 0;
-      rollFrame.src = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0";
-      rollDlg.showModal();
-      return;
-    }
     const target = wrong[Math.floor(Math.random() * wrong.length)];
     speak("Found it! ...wait, this isn't Contact.");
     document.querySelector(target)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });

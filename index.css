@@ -251,18 +251,3 @@ body{counter-reset:ch}
 .w-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.5rem;text-align:left}
 .w-foot small{font:600 .72rem/1.35 var(--body);letter-spacing:.04em;opacity:.85}
 .w-foot strong{font:800 1.6rem/1 'Playfair Display',serif;letter-spacing:.02em}
-
-/* Rick roll easter egg: two dancing Zoros either side of the video */
-.roll-stage{display:grid;grid-template-columns:110px 1fr 110px;gap:1rem;align-items:center}
-.roll-video{aspect-ratio:16/9;background:#000;border:3px solid var(--line)}
-.roll-video iframe{width:100%;height:100%;border:0;display:block}
-.dancer{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid var(--sun);box-shadow:4px 4px 0 #e63946;transform-origin:50% 90%;animation:dance .5s ease-in-out infinite alternate}
-.dancer.d2{animation-delay:-.25s;animation-direction:alternate-reverse}
-@keyframes dance{0%{transform:translateY(0) rotate(-14deg) scale(1)}50%{transform:translateY(-22px) rotate(0) scale(1.12)}100%{transform:translateY(0) rotate(14deg) scale(1)}}
-@media(max-width:700px){.roll-stage{grid-template-columns:1fr 1fr}.roll-video{grid-column:1/-1;order:-1}.dancer{width:80px;height:80px;justify-self:center}}
-@media(prefers-reduced-motion:reduce){.dancer{animation:none}}
-.roll-alt{text-align:center;margin:1rem 0 0}
-/* Zoro begs to be clicked */
-#lost img{animation:beg 1.6s ease-in-out infinite}
-@keyframes beg{0%,100%{transform:scale(1) rotate(0);box-shadow:4px 4px 0 #e63946,0 0 0 0 rgba(255,209,102,.7)}50%{transform:scale(1.1) rotate(-6deg);box-shadow:4px 4px 0 #e63946,0 0 0 14px rgba(255,209,102,0)}}
-@media(prefers-reduced-motion:reduce){#lost img{animation:none}}
