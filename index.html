@@ -39,25 +39,27 @@
 <div id="loader" aria-hidden="true">
   <p class="l-kana" lang="ja">出航準備中</p>
   <p class="l-text">SETTING SAIL<span>...</span></p>
-  <div class="l-bar"><i></i></div>
+  <div class="l-bar"><i></i><span class="l-run"><span class="z-dust"></span><span class="z-dust d2"></span><span class="z-shadow"></span><span class="z-body"><img class="z-legs" src="memes/zoro-run.png" alt="" width="296" height="430" onerror="this.closest('.l-run').remove()"><img class="z-top" src="memes/zoro-run.png" alt="" width="296" height="430"></span></span></div>
 </div>
 <div id="voyage" aria-hidden="true"><i class="fill"></i><i class="boat"></i><span>GRAND LINE</span><span class="end">LAUGH TALE</span></div>
-<aside id="lost" hidden aria-live="polite">
-  <img src="memes/zoro-lost.jpg" alt="Zoro, lost again" width="96" height="96">
-  <p id="lostSay">Which way is Contact...?</p>
+<aside id="lost" aria-live="polite" aria-hidden="true">
+  <p id="lostSay">I'm not lost! The road keeps moving!</p>
+  <img src="memes/zoro-run.png" alt="" width="296" height="430" onerror="this.closest('#lost').remove()">
 </aside>
 <button id="toTop" aria-label="Back to top">&#8593;</button>
 <div id="toast" role="status"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#top">Marvin Boloabio</a>
-  <nav aria-label="Main">
+  <nav id="siteNav" aria-label="Main">
     <a href="#about">About</a>
     <a href="#story">Experience</a>
     <a href="#works">Projects</a>
     <a href="#contact">Contact</a>
+    <a class="btn btn-sun nav-cv" href="Marvin_Boloabio_Resume.pdf" download>Download CV</a>
   </nav>
   <a class="btn btn-sun" href="Marvin_Boloabio_Resume.pdf" download>Download CV</a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span aria-hidden="true">&#9776;</span></button>
 </header>
 
 <main id="main">
@@ -191,6 +193,24 @@
     <button class="v-nav" data-dir="1" aria-label="Next screenshot">&#8250;</button>
   </div>
   <p id="vCount" class="muted" aria-live="polite"></p>
+</dialog>
+<dialog id="fruitDlg" aria-labelledby="fName">
+  <button class="v-close f-close" aria-label="Close">&times;</button>
+  <p class="f-kana" lang="ja">悪魔の実図鑑</p>
+  <p class="f-top">DEVIL FRUIT ENCYCLOPEDIA</p>
+  <div class="f-hero">
+    <div class="f-logo" id="fLogo"></div>
+    <div>
+      <h3 id="fName"></h3>
+      <span class="f-type" id="fType"></span>
+      <p class="f-tool" id="fTool"></p>
+    </div>
+  </div>
+  <h4>Power</h4><p id="fWhat"></p>
+  <h4>Where I used it</h4><p id="fWhere"></p>
+  <ul class="f-islands" id="fIslands"></ul>
+  <h4>Weakness</h4><p id="fWeak"></p>
+  <p class="f-foot">Eaten by <b>Marvin H. Boloabio</b> &middot; Hammer status: <b>swims just fine</b></p>
 </dialog>
 <script src="index.js"></script>
 </body>

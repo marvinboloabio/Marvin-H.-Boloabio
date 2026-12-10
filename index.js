@@ -66,7 +66,7 @@ document.getElementById("statHealth").textContent = projects.filter(p => p.cat =
 
 // Back-to-top button and active nav link
 const topBtn = document.getElementById("toTop");
-const navLinks = [...document.querySelectorAll(".nav nav a")];
+const navLinks = [...document.querySelectorAll('.nav nav a[href^="#"]')];
 const secs = navLinks.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => {
   topBtn.classList.toggle("on", scrollY > 700);
@@ -115,7 +115,10 @@ document.getElementById("contactForm").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const body = `${f.get("message")}\n\nFrom: ${f.get("name")} (${f.get("email")})`;
-  location.href = `mailto:marvinboloabio1@gmail.com?subject=${encodeURIComponent("Portfolio inquiry from " + f.get("name"))}&body=${encodeURIComponent(body)}`;
+  const tt = document.getElementById("toast");
+  tt.textContent = "Puru puru puru... Den Den Mushi is connecting your call!";
+  tt.classList.add("on");
+  setTimeout(() => { tt.classList.remove("on"); location.href = `mailto:marvinboloabio1@gmail.com?subject=${encodeURIComponent("Portfolio inquiry from " + f.get("name"))}&body=${encodeURIComponent(body)}`; }, 1600);
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -215,32 +218,238 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   io2.observe(strip);
 })();
 
-// Lost Zoro: a small round picture wanders around the screen and gets the directions wrong.
-// It only shows up if memes/zoro-lost.jpg exists. Click him to be sent to the wrong section.
+// Lost Zoro: as you scroll down, his cutout slides in over the page, says a lost line, then walks off.
+// Appears at 5 scroll points (alternating sides), queued so none are skipped. Never blocks clicks. Needs memes/zoro-run.png.
 (() => {
   const box = document.getElementById("lost"); if (!box) return;
-  const img = box.querySelector("img"), say = document.getElementById("lostSay");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lines = ["Which way is Contact...?", "I swear Projects was here a minute ago.", "The Experience section is that way. Probably.", "I'm not lost. The page moved.", "Left. No, the other left."];
-  const wrong = ["#pipeline", "#about", "#story", "#works", "#contact"];
-  let t;
-  const speak = txt => { say.textContent = txt; box.classList.add("say"); clearTimeout(t); t = setTimeout(() => box.classList.remove("say"), 3500); };
-  const wander = () => {
-    const x = 2 + Math.random() * 82, y = 12 + Math.random() * 70;
-    box.style.left = x + "vw"; box.style.top = y + "vh"; box.style.bottom = "auto";
-    box.classList.toggle("right", x > 55);
+  const say = document.getElementById("lostSay");
+  const lines = [
+    "I'm not lost! The road keeps moving!",
+    "Which way is Contact...?",
+    "I swear this section was on the left.",
+    "Don't follow me. I know where I'm going.",
+    "...Where the hell am I?"
+  ];
+  let n = 0, hideT, busy = false, queued = 0, next = 0;
+  const marks = [.12, .32, .52, .72, .9];   // scroll progress points: 5 appearances, so at least 4 always happen
+  const show = () => {
+    busy = true;
+    say.textContent = lines[n % lines.length];
+    box.classList.toggle("flip", n % 2 === 1);
+    n++;
+    requestAnimationFrame(() => box.classList.add("show"));
+    clearTimeout(hideT);
+    hideT = setTimeout(() => {
+      box.classList.remove("show");
+      setTimeout(() => { busy = false; if (queued > 0) { queued--; show(); } }, 800);
+    }, 3800);
   };
-  img.addEventListener("load", () => {
-    box.hidden = false;
-    if (reduce) return;
-    setTimeout(() => { wander(); setInterval(wander, 9000); }, 4000);
-    setInterval(() => speak(lines[Math.floor(Math.random() * lines.length)]), 14000);
+  const check = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    const p = scrollY / max;
+    while (next < marks.length && p >= marks[next]) { next++; busy ? queued++ : show(); }
+  };
+  addEventListener("scroll", check, { passive: true });
+  window.summonZoro = () => { if (!busy) show(); };
+})();
+
+// Mobile menu: the nav links collapse into a dropdown on small screens
+(() => {
+  const nav = document.getElementById("siteNav"), btn = document.querySelector(".nav-toggle");
+  if (!nav || !btn) return;
+  const icon = btn.firstElementChild;
+  const set = open => {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    icon.innerHTML = open ? "&#10005;" : "&#9776;";
+  };
+  btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+  nav.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", e => { if (!e.target.closest(".nav")) set(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  addEventListener("resize", () => { if (innerWidth > 900) set(false); });
+})();
+
+
+// ---------- One Piece easter eggs ----------
+(() => {
+  const say = (txt, ms = 3500) => {
+    toast.textContent = txt; toast.classList.add("on");
+    clearTimeout(power.t); power.t = setTimeout(() => toast.classList.remove("on"), ms);
+  };
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1) Devil Fruits: every skill chip is a fruit. Click one to open its encyclopedia card.
+  const DI = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
+  const fruits = {
+    "PHP": { fruit: "Gomu Gomu no PHP", type: "Paramecia", logo: "php/php-original.svg", emoji: "\u{1F418}", match: ["PHP"],
+      what: "The server-side language behind almost everything I build. It stretches to fit any workflow: billing, payroll, kiosks, bookings.",
+      where: "My main weapon. Every system on the map below runs on it.", weak: "A missing semicolon." },
+    "MySQL": { fruit: "Mori Mori no MySQL", type: "Logia", logo: "mysql/mysql-original.svg", emoji: "\u{1F5C4}", match: ["MySQL", "MySQL / MariaDB"],
+      what: "The database that remembers every patient bill, stock count and booking, and forgets nothing.",
+      where: "Stores the data of my PHP systems. I also ran SQL checks in MySQL Workbench as a QA tester at Eulap.", weak: "A forgotten WHERE clause." },
+    "AJAX": { fruit: "Suke Suke no AJAX", type: "Paramecia", logo: null, emoji: "\u26A1", match: ["AJAX"],
+      what: "Updates part of a page without reloading it, so the screen changes without anyone seeing it happen.",
+      where: "Live searches, instant totals and form saves, like in the ESOA billing subsystem.", weak: "A slow network." },
+    "JavaScript": { fruit: "Pika Pika no JavaScript", type: "Logia", logo: "javascript/javascript-original.svg", emoji: "\u{1F4A1}", match: ["JavaScript"],
+      what: "Runs in the browser at the speed of light and makes pages react to every click.",
+      where: "Front-end behavior in my systems and websites, including this portfolio's loader and easter eggs.", weak: "undefined is not a function." },
+    "Bootstrap": { fruit: "Kage Kage no Bootstrap", type: "Paramecia", logo: "bootstrap/bootstrap-original.svg", emoji: "\u{1F4D0}", match: ["Bootstrap"],
+      what: "Ready-made layout pieces that make a screen fit a phone, a tablet or a hospital desktop.",
+      where: "Front-ends of my PHP systems. At Eulap I built project UIs with Bootstrap 4.", weak: "Div soup." },
+    "jQuery": { fruit: "Mero Mero no jQuery", type: "Paramecia", logo: "jquery/jquery-original.svg", emoji: "\u2728", match: ["jQuery"],
+      what: "Old, but still charming. Shorter code for clicking, finding and updating things on a page.",
+      where: "Paired with AJAX in the ESOA billing subsystem and several other PHP systems.", weak: "Being called outdated." },
+    "JSON": { fruit: "Bara Bara no JSON", type: "Paramecia", logo: null, emoji: "{ }", match: ["JSON"],
+      what: "Splits data into small pieces so the browser and the server can pass it back and forth, then puts it together again.",
+      where: "The data format between my AJAX calls and my PHP back-ends.", weak: "A trailing comma." },
+    "Java": { fruit: "Zou Zou no Java", type: "Zoan", logo: "java/java-original.svg", emoji: "\u2615", match: [],
+      what: "A heavy, powerful, strongly typed language that never forgets its types.",
+      where: "Part of my toolkit for desktop and enterprise-style apps. No island in this portfolio uses it yet.", weak: "Boilerplate." },
+    "C#": { fruit: "Hie Hie no C#", type: "Logia", logo: "csharp/csharp-original.svg", emoji: "\u{1F9CA}", match: ["C#", ".NET Framework"],
+      what: "Cool, precise and strongly typed. Built for Windows desktop apps.",
+      where: "I used it for the Cure Alls Pharmacy Kiosk (Windows Forms and ADO.NET).", weak: "Null references." },
+    "MSSQL": { fruit: "Yomi Yomi no MSSQL", type: "Paramecia", logo: "microsoftsqlserver/microsoftsqlserver-plain.svg", emoji: "\u{1F480}", match: [],
+      what: "Microsoft's database engine, built to come back from the dead after a crash.",
+      where: "In my toolkit for Microsoft-stack systems. No island in this portfolio runs on it yet. Maybe the next one.", weak: "Licensing fees." },
+    "SQLite": { fruit: "Chop Chop no SQLite", type: "Paramecia", logo: "sqlite/sqlite-original.svg", emoji: "\u{1FAB6}", match: [],
+      what: "A tiny database in a single file. Small, light, and it goes anywhere.",
+      where: "In my toolkit for small, offline-friendly apps. No island in this portfolio uses it yet.", weak: "Many writers at once." },
+    "QA testing": { fruit: "Mira Mira no QA", type: "Haki", logo: null, emoji: "\u{1F50D}", match: [],
+      what: "Sees the bug before it ships, by testing every path a user might take.",
+      where: "QA Tester at Eulap Software Solutions: tested two large-scale software projects and ran SQL checks through the Linux terminal and MySQL Workbench.", weak: "\"It works on my machine.\"" },
+    "SRS documentation": { fruit: "Log Pose of Requirements", type: "Haki", logo: null, emoji: "\u{1F4DC}", match: [],
+      what: "A Software Requirements Specification points the whole crew to the same destination before anyone builds.",
+      where: "I prepared SRS documents for assigned projects at Eulap Software Solutions.", weak: "Requirements that keep changing." },
+    "Figma": { fruit: "Hana Hana no Figma", type: "Paramecia", logo: "figma/figma-original.svg", emoji: "\u{1F3A8}", match: [],
+      what: "Sketches screens before any code is written, so everyone can see the ship before it sails.",
+      where: "At Eulap I designed project UIs and front-ends using Google Sheets, Figma, HTML, CSS, JavaScript and Bootstrap 4.", weak: "\"Make the logo bigger.\"" },
+    "Networking": { fruit: "Den Den Mushi", type: "Haki", logo: null, emoji: "\u{1F40C}", match: [],
+      what: "Keeps every device on the line, from the router to the last printer.",
+      where: "At Landero Clinic and Hospital I configure and maintain routers and access points and fix network and internet issues.", weak: "A loose cable." },
+    "System admin": { fruit: "Haki of the Admin", type: "Haki", logo: null, emoji: "\u{1F6E1}", match: [],
+      what: "Keeps the whole ship running: users, machines, servers and backups.",
+      where: "I manage the hospital's core HIMS and assist users with their transaction issues at Landero Clinic and Hospital.", weak: "Friday deployments." },
+    "Hardware and software troubleshooting": { fruit: "Franky's Workshop", type: "Haki", logo: null, emoji: "\u{1F527}", match: [],
+      what: "If it's broken, I'll rebuild it. Hardware and software, SUUUPER style.",
+      where: "Upgraded RAM and SSDs, moved machines from Windows 7 to Windows 10/11, and restored the hospital's eClaims server. Also did branch IT at Avon.", weak: "Dust and Windows 7." }
+  };
+  const fd = document.getElementById("fruitDlg");
+  const openFruit = key => {
+    const f = fruits[key]; if (!f) return;
+    document.getElementById("fName").textContent = f.fruit;
+    document.getElementById("fType").textContent = f.type + " type";
+    document.getElementById("fTool").textContent = "Tool: " + key;
+    document.getElementById("fWhat").textContent = f.what;
+    document.getElementById("fWeak").textContent = f.weak;
+    const logo = document.getElementById("fLogo"); logo.textContent = "";
+    const fallback = () => { logo.textContent = f.emoji; logo.classList.add("emoji"); };
+    logo.classList.remove("emoji");
+    if (f.logo) {
+      const im = new Image(); im.alt = key + " logo"; im.width = 72; im.height = 72;
+      im.onerror = fallback; im.src = DI + f.logo; logo.appendChild(im);
+    } else fallback();
+    const used = projects.filter(p => p.tech.some(t => f.match.includes(t)));
+    document.getElementById("fWhere").textContent = f.where + (used.length ? " Seen on " + used.length + " island" + (used.length > 1 ? "s" : "") + ":" : "");
+    const ul = document.getElementById("fIslands"); ul.textContent = "";
+    used.forEach(p => { const li = document.createElement("li"); li.textContent = p.title; ul.appendChild(li); });
+    fd.showModal();
+  };
+  fd.addEventListener("click", e => { if (e.target === fd || e.target.closest(".f-close")) fd.close(); });
+  document.querySelectorAll(".chips span").forEach(c => {
+    const key = c.textContent.trim(); if (!fruits[key]) return;
+    c.title = "Devil Fruit: " + fruits[key].fruit + " (click to open)";
+    c.tabIndex = 0; c.setAttribute("role", "button"); c.style.cursor = "pointer";
+    c.addEventListener("click", () => openFruit(key));
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFruit(key); } });
   });
-  img.addEventListener("error", () => box.remove());
-  img.src = img.getAttribute("src");
-  box.addEventListener("click", () => {
-    const target = wrong[Math.floor(Math.random() * wrong.length)];
-    speak("Found it! ...wait, this isn't Contact.");
-    document.querySelector(target)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+
+  // 2) Bounty poster: click it and the World Government raises the bounty.
+  const poster = document.querySelector(".hero-panel"), bounty = document.querySelector(".w-bounty");
+  if (poster && bounty) {
+    let val = 1000000000, hits = 0;
+    poster.addEventListener("click", e => {
+      if (e.target.closest(".sfx")) return;
+      hits++; val += 100000000;
+      bounty.lastChild.textContent = " " + val.toLocaleString("en-US") + "-";
+      say(val >= 3000000000 ? "Yonko-level bounty! Hire me before the Marines do." : "The World Government raised your bounty!");
+    });
+  }
+
+  // 3) Straw hat rain
+  const hatRain = () => {
+    if (reduceMotion) return;
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement("span");
+      s.className = "hat-fall"; s.textContent = "\u{1F452}";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = 22 + Math.random() * 26 + "px";
+      s.style.animationDuration = 2.6 + Math.random() * 2.4 + "s";
+      s.style.animationDelay = Math.random() * 1.2 + "s";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 7000);
+    }
+  };
+  // click the name in the nav 5 times
+  let b = 0;
+  document.querySelector(".brand")?.addEventListener("click", () => {
+    if (++b === 5) { b = 0; hatRain(); say("You found the One Piece! ...it was a straw hat all along."); }
   });
+
+  // 4) Type a secret word anywhere (not inside the form)
+  const words = {
+    onepiece: () => { hatRain(); say("The One Piece is real! Hire me and find it."); },
+    luffy: () => say("I'm gonna be the King of the Programmers!"),
+    zoro: () => { window.summonZoro && window.summonZoro(); say("Don't ask Zoro for directions."); },
+    sanji: () => say("Cooking up some fresh PHP. Hold the bugs, please."),
+    nami: () => { say("Nami's navigation: straight to Contact!"); document.getElementById("contact")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); },
+    usopp: () => say("I once fixed 1,000 bugs in one night! ...Okay, maybe 10."),
+    chopper: () => say("I'm a doctor of IT! Hospital systems are my specialty."),
+    robin: () => say("Hana Hana no... Documentation. SRS blooming everywhere."),
+    franky: () => say("SUUUPER! Another PC rebuilt with a new SSD!"),
+    brook: () => say("Yohoho! I'd tell a skull joke, but my uptime is skeleton-free."),
+    jinbe: () => say("Fish-Man Karate? No, this is full-stack karate."),
+    gomu: () => {
+      if (reduceMotion) return say("Gomu Gomu no... stretch!");
+      document.body.classList.add("gomu"); say("Gomu Gomu no... STRETCH!");
+      setTimeout(() => document.body.classList.remove("gomu"), 1800);
+    }
+  };
+  const max = Math.max(...Object.keys(words).map(w => w.length));
+  let typed = "";
+  addEventListener("keydown", e => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-max);
+    for (const w in words) if (typed.endsWith(w)) { typed = ""; words[w](); break; }
+  });
+
+  // 5) A message for anyone who opens the browser console
+  console.log("%c\u{1F3F4}\u200D\u2620\uFE0F Ahoy, fellow dev!", "font:900 20px sans-serif;color:#e63946");
+  console.log("%cYou're looking under the hood. Want a PHP/MySQL nakama on your crew?\nmarvinboloabio1@gmail.com\nSecret words to type on the page: onepiece, luffy, zoro, sanji, nami, usopp, chopper, robin, franky, brook, jinbe, gomu.", "color:#f4b400;font:14px monospace");
+})();
+
+
+// Hint: tell visitors the skill chips are clickable easter eggs
+(() => {
+  const sheet = document.querySelector("#about .sheet");
+  const chips = [...document.querySelectorAll("#about .chips span[role=button]")];
+  if (!sheet || !chips.length) return;
+  const hint = document.createElement("p");
+  hint.className = "chip-hint";
+  hint.innerHTML = "<span aria-hidden=\"true\">\u{1F34E}</span> Psst! Click any skill to eat its <b>Devil Fruit</b> and see where I used it.";
+  sheet.after(hint);
+  let clicked = false;
+  chips.forEach(c => c.addEventListener("click", () => { clicked = true; hint.classList.add("done"); }));
+  const io = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return; io.disconnect();
+    setTimeout(() => {
+      if (clicked) return;
+      const t = document.getElementById("toast");
+      t.textContent = "Easter egg found! Click my skill chips to eat a Devil Fruit.";
+      t.classList.add("on"); clearTimeout(t.h); t.h = setTimeout(() => t.classList.remove("on"), 5000);
+    }, 900);
+  }, { threshold: .4 });
+  io.observe(document.getElementById("about"));
 })();

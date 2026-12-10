@@ -88,17 +88,17 @@ dialog::backdrop{background:rgba(5,5,15,.85)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Now Loading screen: pure CSS, hides itself even if JS fails */
-#loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-content:center;gap:.8rem;text-align:center;background-image:radial-gradient(circle at 1px 1px,rgba(230,57,70,.25) 1.5px,transparent 2px),linear-gradient(rgba(6,24,43,.55),rgba(6,24,43,.82)),url(bg/wall1.jpg);background-size:16px 16px,cover,cover;background-position:0 0,center,center top;animation:loaderOut .4s ease 1.5s forwards}
+#loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-content:center;gap:.8rem;text-align:center;background-image:radial-gradient(circle at 1px 1px,rgba(230,57,70,.25) 1.5px,transparent 2px),linear-gradient(rgba(6,24,43,.55),rgba(6,24,43,.82)),url(bg/wall1.jpg);background-size:16px 16px,cover,cover;background-position:0 0,center,center top;animation:loaderOut .4s ease 3s forwards}
 #loader>*{text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .l-kana{margin:0;color:var(--cyan);font-weight:700;letter-spacing:.3em}
 .l-text{margin:0;font:400 clamp(2rem,8vw,3.6rem) var(--display);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--pink)}
 .l-text span{display:inline-block;width:1.6em;text-align:left;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:dots 1.2s steps(4) infinite}
 .l-bar{width:min(320px,70vw);height:18px;margin:0 auto;border:3px solid var(--line);box-shadow:4px 4px 0 var(--cyan)}
-.l-bar i{display:block;height:100%;width:0;background:var(--sun);animation:fill 1.4s cubic-bezier(.5,0,.2,1) forwards}
+.l-bar i{display:block;height:100%;width:0;background:var(--sun);animation:fill 2.8s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes fill{to{width:100%}}
 @keyframes dots{from{width:0}to{width:1.6em}}
 @keyframes loaderOut{to{opacity:0;visibility:hidden}}
-.hero-panel{animation-delay:1.6s}
+.hero-panel{animation-delay:3.1s}
 .seen #loader{display:none}.seen .hero-panel{animation-delay:0s}
 
 /* Story arc labels */
@@ -215,14 +215,21 @@ body{counter-reset:ch}
 /* Voyage marker is now a plain dot (no boat) */
 #voyage .boat{width:14px;height:14px;bottom:-4px;border-radius:50%;background:var(--sun);border:3px solid #e63946;filter:none}
 
-/* "Lost" wandering meme: only appears if memes/zoro-lost.jpg exists */
-#lost{position:fixed;z-index:35;left:2vw;bottom:5rem;width:96px;text-align:center;cursor:pointer;transition:left 6s ease-in-out,top 6s ease-in-out,bottom 6s ease-in-out,transform .3s}
-#lost img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--sun);box-shadow:4px 4px 0 #e63946;display:block}
-#lost p{position:absolute;left:100px;top:6px;margin:0;width:170px;padding:.4rem .6rem;background:#fff;color:#111;border:2px solid #111;border-radius:10px;font:700 .8rem/1.3 var(--body);text-align:left;opacity:0;transform:scale(.9);transition:.25s;pointer-events:none}
-#lost.say p{opacity:1;transform:none}
-#lost.right p{left:auto;right:100px}
-#lost:hover{transform:scale(1.08)}
-@media(max-width:700px){#lost{width:64px}#lost img{width:64px;height:64px}#lost p{left:68px;width:140px}#lost.right p{right:68px}}
+/* Lost Zoro: overlay that slides in while scrolling, says his line, then leaves */
+#lost{position:fixed;z-index:35;bottom:0;left:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translateX(-130%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
+#lost.flip{left:auto;right:0}
+#lost.show{transform:translateX(0)}
+#lost.flip:not(.show){transform:translateX(130%)}
+#lost img{width:150px;height:auto;display:block;filter:drop-shadow(3px 4px 6px rgba(0,0,0,.5));transform-origin:50% 100%}
+#lost.flip img{transform:scaleX(-1)}
+#lost.show img{animation:zoroLostWobble 1.6s ease-in-out infinite}
+#lost p{position:relative;margin:0 0 10px;width:190px;padding:.5rem .7rem;background:#fff;color:#111;border:2px solid #111;border-radius:12px;font:700 .85rem/1.3 var(--body);text-align:center;opacity:0;transform:translateY(6px) scale(.9);transition:.3s .35s}
+#lost p::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #111;border-bottom:2px solid #111;transform:translateX(-50%) rotate(45deg)}
+#lost.show p{opacity:1;transform:none}
+@keyframes zoroLostWobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-4px)}}
+#lost.flip.show img{animation-name:zoroLostWobbleFlip}
+@keyframes zoroLostWobbleFlip{0%,100%{transform:scaleX(-1) rotate(-2deg)}50%{transform:scaleX(-1) rotate(2deg) translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){#lost,#lost p{transition:opacity .2s}#lost img{animation:none!important}}
 
 /* ---- Bounty poster redesign (paper, big WANTED, DEAD OR ALIVE, name, bounty) ---- */
 .poster{max-width:420px;padding:1.4rem 1.4rem 1.1rem;color:#4a2c12;font-family:'Playfair Display',serif;
@@ -251,3 +258,177 @@ body{counter-reset:ch}
 .w-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.5rem;text-align:left}
 .w-foot small{font:600 .72rem/1.35 var(--body);letter-spacing:.04em;opacity:.85}
 .w-foot strong{font:800 1.6rem/1 'Playfair Display',serif;letter-spacing:.02em}
+
+
+/* =====================================================================
+   MOBILE / RESPONSIVE FIXES (kept at the end so they override the above)
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{overflow-wrap:break-word}
+.hero-copy,.about>*,.card,.pipe,.stat,.panel,.timeline li{min-width:0}
+input,textarea{width:100%;min-width:0;border-radius:0}
+textarea{resize:vertical}
+
+/* Mobile menu button + in-menu CV link are hidden on desktop */
+.nav-toggle,.nav-cv{display:none}
+
+/* Touch screens: no "stuck" hover states after a tap */
+@media(hover:none){
+ .btn:hover{transform:none;box-shadow:4px 4px 0 var(--line)}
+ .card .btn:hover{box-shadow:3px 3px 0 var(--line)}
+ .card:hover .shot img{transform:none}
+}
+
+/* ---------- Tablet and below ---------- */
+@media(max-width:900px){
+ /* Header: brand + hamburger, links drop down underneath */
+ .nav{gap:.8rem;padding:.6rem clamp(1rem,4vw,3rem)}
+ .nav>.btn-sun{display:none}
+ .nav-toggle{display:inline-grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;padding:0;background:var(--sun);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);cursor:pointer;font:700 1.35rem/1 var(--body)}
+ .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:rgba(6,24,43,.98);border-bottom:2px solid var(--line);padding:.3rem clamp(1rem,4vw,3rem) 1.1rem;max-height:calc(100vh - 4rem);max-height:calc(100dvh - 4rem);overflow-y:auto}
+ .nav nav.open{display:flex}
+ .nav nav a{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:1.05rem}
+ .nav nav .nav-cv{display:block;margin-top:1.1rem;padding:.8rem 1.2rem;text-align:center;color:var(--ink);border:3px solid var(--line)}
+ .nav nav .nav-cv:hover{color:var(--ink)}
+
+ /* Spacing and type */
+ .hero{padding:2rem clamp(1.25rem,5vw,3rem) 3.5rem;gap:2.5rem}
+ h1{font-size:clamp(2.1rem,9.5vw,4.4rem)}
+ .lead{font-size:1.08rem;margin-bottom:1.6rem}
+ .section{padding:3rem clamp(1rem,5vw,3rem)}
+ h2{font-size:clamp(1.55rem,6.5vw,2.6rem);margin-bottom:1.4rem}
+ .sub{margin-top:-.6rem}
+ .stats{gap:.8rem}
+
+ /* Fewer heavy effects on phones: backdrop blur is costly and the panels are already near-opaque */
+ .timeline>li{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .clouds .p{max-width:70vw}
+}
+
+/* ---------- Phones ---------- */
+@media(max-width:700px){
+ #lost img{width:88px}#lost p{width:min(150px,44vw);font-size:.72rem}
+ #toTop{right:.8rem;bottom:1rem;width:2.75rem;height:2.75rem}
+ #toast{bottom:1.5rem;width:max-content}
+}
+
+@media(max-width:600px){
+ .brand{font-size:.95rem;min-width:0}
+
+ /* Tap-friendly buttons */
+ .btn{padding:.8rem 1.2rem}
+ .actions .btn{flex:1 1 100%;text-align:center}
+
+ /* WANTED poster: shrink the type so nothing is clipped on 320-400px screens */
+ .poster{padding:1rem 1rem .9rem;box-shadow:inset 0 0 55px rgba(110,70,25,.55),8px 8px 0 var(--pink)}
+ .w-title{font-size:clamp(2.6rem,16vw,3.6rem)}
+ .w-doa{font-size:.9rem;letter-spacing:.3em;margin-right:-.3em}
+ .w-name{font-size:clamp(.9rem,5vw,1.2rem);padding:0 1.1rem}
+ .w-bounty{font-size:clamp(.95rem,5.2vw,1.35rem);letter-spacing:.06em}
+ .w-foot strong{font-size:1.3rem}
+ .sfx{font-size:2rem;right:-.2rem;top:-1.2rem}
+
+ /* About sheet: label above value instead of a cramped two-column grid */
+ .panel{padding:1.2rem;box-shadow:6px 6px 0 var(--cyan)}
+ dl{grid-template-columns:1fr;gap:.15rem}
+ dd{margin-bottom:.9rem}
+ dd:last-child{margin-bottom:0}
+
+ /* Stats */
+ .stat{padding:.8rem .6rem;box-shadow:4px 4px 0 var(--sun)}
+ .stat span{font-size:.8rem}
+
+ /* Experience timeline */
+ .timeline{padding-left:1.2rem}
+ .timeline>li{padding:.9rem 1rem 1rem}
+ .timeline>li::before{left:calc(-1.2rem - 10px)}
+ .timeline h3{font-size:1.08rem}
+ .timeline ul{padding-left:1rem}
+
+ /* Project cards and filters */
+ .grid{gap:1.6rem}
+ .card{box-shadow:6px 6px 0 var(--pink)}
+ .card:nth-child(3n+2){box-shadow:6px 6px 0 var(--cyan)}
+ .card:nth-child(3n){box-shadow:6px 6px 0 var(--sun)}
+ .card .shot{aspect-ratio:16/10}
+ .card .body{padding:1rem}
+ .card h3{font-size:1.1rem}
+ .card .row{flex-wrap:wrap}
+ .card .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center}
+ .chip{padding:.5rem 1rem}
+ .pipe{padding:1.1rem}
+
+ /* Contact form */
+ .contact .panel{padding:1.1rem}
+ form .btn{justify-self:stretch;text-align:center}
+
+ /* Screenshot viewer */
+ dialog{width:calc(100vw - 1.5rem);max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem);padding:.8rem;box-shadow:6px 6px 0 var(--pink);overflow:auto}
+ .v-head h3{font-size:1.05rem}
+ .v-close{min-width:44px;min-height:44px;padding:0}
+ .v-stage{gap:.3rem}
+ .v-nav{width:2.25rem;height:2.75rem}
+ .v-stage img{max-height:60vh;max-height:60dvh;object-fit:contain;background:#000}
+}
+
+
+/* ---------- Loading screen: Zoro runs along the progress bar ---------- */
+#loader{--zw:84px;--zh:122px}
+.l-bar{position:relative}
+.l-bar i::after{content:none}                       /* the little ship is replaced by Zoro */
+.l-run{position:absolute;left:0;bottom:100%;width:var(--zw);height:var(--zh);margin-bottom:4px;animation:zoroRun 2.8s cubic-bezier(.5,0,.2,1) forwards}
+.l-run span{position:absolute;display:block}
+.z-body{position:absolute;inset:0;animation:zoroBounce .3s ease-in-out infinite}
+.z-body img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:contain;transform-origin:50% 46%}
+/* legs + coat swing like a stride; the upper body leans in and covers the seam */
+.z-legs{clip-path:inset(40% 0 0 0);animation:zoroLegs .3s ease-in-out infinite alternate}
+.z-top{clip-path:inset(0 0 44% 0);animation:zoroLean .3s ease-in-out infinite alternate}
+.z-shadow{left:12%;right:12%;bottom:-5px;height:9px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px);animation:zoroShadow .3s ease-in-out infinite}
+/* dust kicked up behind his boots */
+.z-dust{left:-4px;bottom:0;width:12px;height:12px;border-radius:50%;background:rgba(246,239,220,.55);animation:zoroDust .45s ease-out infinite}
+.z-dust.d2{animation-delay:.22s;width:9px;height:9px}
+@keyframes zoroRun{from{left:0}to{left:calc(100% - var(--zw))}}
+@keyframes zoroBounce{0%,100%{transform:translateY(0) scale(1.02,.97)}50%{transform:translateY(-12px) scale(.98,1.03)}}
+@keyframes zoroLegs{from{transform:translateX(-4px) rotate(-4deg)}to{transform:translateX(4px) rotate(4deg)}}
+@keyframes zoroLean{from{transform:rotate(1deg) translateX(-1px)}to{transform:rotate(5deg) translateX(2px)}}
+@keyframes zoroShadow{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.7);opacity:.3}}
+@keyframes zoroDust{from{transform:translate(0,0) scale(.6);opacity:.7}to{transform:translate(-22px,-14px) scale(1.7);opacity:0}}
+@media(max-width:600px){#loader{--zw:68px;--zh:99px}}
+
+/* ---------- One Piece easter eggs ---------- */
+.hat-fall{position:fixed;top:-60px;z-index:90;pointer-events:none;animation:hatFall linear forwards}
+@keyframes hatFall{to{transform:translateY(115vh) rotate(540deg)}}
+.chips span[title]:hover,.chips span[title]:focus-visible{outline:2px dashed var(--sun);outline-offset:2px}
+.hero-panel{cursor:pointer}
+body.gomu h1,body.gomu h2{display:inline-block;transform-origin:left center;animation:gomuStretch .6s ease-in-out 3 alternate}
+@keyframes gomuStretch{from{transform:scaleX(1)}to{transform:scaleX(1.18) scaleY(.92)}}
+@media(prefers-reduced-motion:reduce){.hat-fall,body.gomu h1,body.gomu h2{animation:none!important}}
+
+/* Devil Fruit encyclopedia modal */
+#fruitDlg{width:min(540px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;position:relative;background:radial-gradient(circle at 1px 1px,rgba(244,196,48,.12) 1.5px,transparent 2px) 0 0/14px 14px,var(--panel);box-shadow:10px 10px 0 var(--pink)}
+#fruitDlg .f-close{position:absolute;top:.5rem;right:.7rem}
+.f-kana{margin:0;font:400 .8rem var(--display);color:var(--cyan);letter-spacing:.2em}
+.f-top{margin:0 0 .9rem;font:400 1.05rem var(--display);color:var(--sun);letter-spacing:.06em;border-bottom:3px double var(--line);padding-bottom:.5rem}
+.f-hero{display:flex;gap:1rem;align-items:center;margin-bottom:.8rem}
+.f-logo{flex:none;width:96px;height:96px;display:grid;place-items:center;border-radius:50%;background:#fff;border:4px solid var(--sun);box-shadow:4px 4px 0 var(--pink);position:relative;overflow:hidden}
+.f-logo::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(230,57,70,.35);pointer-events:none}
+.f-logo img{width:62px;height:62px;object-fit:contain;position:relative;z-index:1}
+.f-logo.emoji{font:700 2.2rem var(--body);color:#111}
+.f-hero h3{margin:0 0 .35rem;font:400 1.35rem/1.15 var(--display)}
+.f-type{display:inline-block;font:700 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:var(--ink);padding:.1rem .6rem;border-radius:99px}
+.f-tool{margin:.4rem 0 0;color:var(--mute);font-size:.9rem}
+#fruitDlg h4{margin:.9rem 0 .2rem;font:400 .85rem var(--display);color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+#fruitDlg p{margin:0}
+.f-islands{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.f-islands li{font-size:.78rem;padding:.1rem .6rem;border:2px solid var(--sun);border-radius:99px;color:var(--sun)}
+.f-foot{margin-top:1.1rem!important;padding-top:.6rem;border-top:3px double var(--line);color:var(--mute);font-size:.8rem}
+#fruitDlg[open]{animation:fruitIn .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes fruitIn{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:700px){.f-hero{flex-direction:column;text-align:center}.f-logo{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){#fruitDlg[open]{animation:none}}
+
+.chip-hint{margin:.8rem 0 0;padding:.45rem .8rem;border:2px dashed var(--sun);border-radius:10px;color:var(--sun);font-size:.85rem;animation:hintPulse 2s ease-in-out infinite}
+.chip-hint.done{animation:none;border-color:var(--mute);color:var(--mute)}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,196,48,.45)}50%{box-shadow:0 0 0 6px rgba(244,196,48,0)}}
+@media(prefers-reduced-motion:reduce){.chip-hint{animation:none}}
